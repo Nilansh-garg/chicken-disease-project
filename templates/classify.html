@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Disease Classification | ChickenHealth AI</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-disease"></i>
+                <span>ChickenHealth AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/classify" class="active">Classify</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Classification Section -->
+    <section class="classification-section">
+        <div class="container">
+            <h1 class="page-title">Chicken Disease Classification</h1>
+            <p class="page-subtitle">Upload an image of chicken fecal sample for instant analysis</p>
+            
+            <div class="classification-container">
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <div class="upload-card">
+                        <div class="image-preview" id="imagePreview">
+                            <video autoplay id="video" style="display:none;"></video>
+                            <img src="" id="photo" alt="Preview" style="display:none;">
+                            <canvas style="display:none;" id="canvas"></canvas>
+                            <div class="placeholder" id="placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drop image here or click to upload</p>
+                                <span>Supports: JPG, PNG, JPEG</span>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-actions">
+                            <button type="button" class="btn btn-secondary" id="uploadBtn">
+                                <i class="fas fa-upload"></i> Choose Image
+                            </button>
+                            <button type="button" class="btn btn-primary" id="predictBtn" disabled>
+                                <i class="fas fa-brain"></i> Analyze
+                            </button>
+                            <input type="file" id="fileInput" accept="image/*" style="display:none;">
+                            <input type="hidden" id="url" value="/predict"/>
+                        </div>
+                        
+                        <div class="progress-container" id="progressContainer" style="display:none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-text">Analyzing image...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section">
+                    <div class="results-card">
+                        <h3 class="results-title">
+                            <i class="fas fa-chart-pie"></i> Analysis Results
+                        </h3>
+                        
+                        <div class="results-placeholder" id="resultsPlaceholder">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Upload and analyze an image to see results</p>
+                        </div>
+                        
+                        <div class="results-content" id="resultsContent" style="display:none;">
+                            <div class="result-main" id="resultMain">
+                                <!-- Main result will be inserted here -->
+                            </div>
+                            
+                            <div class="result-details" id="resultDetails">
+                                <!-- Detailed JSON will be inserted here -->
+                            </div>
+                            
+                            <div class="result-image" id="resultImage">
+                                <!-- Processed image will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Tips for Best Results</h4>
+                    <ul>
+                        <li>Use clear, well-lit images</li>
+                        <li>Capture the entire sample</li>
+                        <li>Avoid blurry or distorted photos</li>
+                        <li>Ensure proper focus</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Privacy & Security</h4>
+                    <ul>
+                        <li>Images are processed securely</li>
+                        <li>No data is stored permanently</li>
+                        <li>HIPAA compliant processing</li>
+                        <li>End-to-end encryption</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loading" style="display:none;">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ChickenHealth AI</h3>
+                    <p>Advanced disease detection powered by deep learning</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/classify">Classify</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@chickenhealthai.com</p>
+                    <p><i class="fas fa-phone"></i> +91 123 456 7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ChickenHealth AI. All rights reserved. | Developed by Nilansh Garg</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="static/js/classify.js"></script>
+    <script src="static/js/main.js"></script>
+</body>
+</html>
